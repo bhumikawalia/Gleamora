@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glamora - Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        @keyframes checkmark {
+            0% {
+                stroke-dashoffset: 100;
+            }
+            100% {
+                stroke-dashoffset: 0;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .checkmark-circle {
+            stroke-dasharray: 166;
+            stroke-dashoffset: 166;
+            animation: checkmark 0.6s ease-in-out forwards;
+        }
+        
+        .checkmark-check {
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+            animation: checkmark 0.3s 0.6s ease-in-out forwards;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ec4899;
+            border-radius: 50%;
+            animation: sparkle-animation 2s infinite;
+        }
+
+        @keyframes sparkle-animation {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="min-h-screen bg-gradient-to-br from-pink-50 via-rose-50 to-purple-50 flex items-center justify-center p-4">
+        <div class="max-w-6xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col lg:flex-row">
+            
+            <!-- Left Side - Image -->
+            <div class="hidden lg:block lg:w-1/2 relative">
+                <img 
+                    src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=800&q=80" 
+                    alt="Beauty and cosmetics"
+                    class="absolute inset-0 w-full h-full object-cover"
+                />
+                <div class="absolute inset-0 bg-gradient-to-br from-pink-600/40 to-purple-600/40"></div>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-white p-12">
+                    <h1 class="text-6xl font-bold mb-4 tracking-wide drop-shadow-2xl">GLAMORA</h1>
+                    <p class="text-xl text-center drop-shadow-lg font-light">Your Beauty Journey Starts Here</p>
+                    
+                    <!-- Decorative sparkles -->
+                    <div class="sparkle" style="top: 20%; left: 15%; animation-delay: 0s;"></div>
+                    <div class="sparkle" style="top: 60%; left: 80%; animation-delay: 0.5s;"></div>
+                    <div class="sparkle" style="top: 40%; left: 25%; animation-delay: 1s;"></div>
+                    <div class="sparkle" style="top: 75%; left: 70%; animation-delay: 1.5s;"></div>
+                </div>
+            </div>
+
+            <!-- Right Side - Login Form -->
+            <div class="w-full lg:w-1/2 p-8 lg:p-12">
+                <!-- Mobile Header -->
+                <div class="lg:hidden mb-8 text-center">
+                    <h1 class="text-4xl font-bold mb-2 bg-gradient-to-r from-pink-400 via-rose-400 to-purple-400 bg-clip-text text-transparent">
+                        GLAMORA
+                    </h1>
+                    <div class="w-16 h-1 bg-gradient-to-r from-pink-400 to-purple-400 mx-auto rounded-full mb-4"></div>
+                </div>
+
+                <div class="max-w-md mx-auto">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">Welcome Back</h2>
+                    <p class="text-gray-600 mb-8">
+                        We are glad to see you. Sign in to continue your beauty journey.
+                    </p>
+
+                    <!-- User Type Selection -->
+                    <div class="flex gap-3 mb-6">
+                        <button
+                            onclick="selectUserType('user')"
+                            id="userBtn"
+                            class="flex-1 py-3 px-4 rounded-xl font-medium transition-all duration-200 flex items-center justify-center gap-2 bg-gradient-to-r from-pink-400 to-rose-400 text-white shadow-lg"
+                        >
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            User
+                        </button>
+                        <button
+                            onclick="selectUserType('admin')"
+                            id="adminBtn"
+                            class="flex-1 py-3 px-4 rounded-xl font-medium transition-all duration-200 flex items-center justify-center gap-2 bg-gray-100 text-gray-600 hover:bg-gray-200"
+                        >
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                            Admin
+                        </button>
+                    </div>
+
+                    <div class="space-y-5">
+                        <!-- Username Field -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                Username
+                            </label>
+                            <input
+                                type="text"
+                                id="username"
+                                placeholder="Enter your username"
+                                class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-pink-400 focus:ring-2 focus:ring-pink-200 outline-none transition-all"
+                            />
+                        </div>
+
+                        <!-- Password Field -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                Password
+                            </label>
+                            <div class="relative">
+                                <input
+                                    type="password"
+                                    id="password"
+                                    placeholder="Enter your password"
+                                    class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-pink-400 focus:ring-2 focus:ring-pink-200 outline-none transition-all pr-12"
+                                />
+                                <button
+                                    onclick="togglePassword()"
+                                    class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                                >
+                                    <svg id="eyeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Error Message -->
+                        <div id="errorMsg" class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm hidden">
+                            Invalid username or password. Please try again.
+                        </div>
+
+                        <!-- Remember Me -->
+                        <div class="flex items-center justify-between text-sm">
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input
+                                    type="checkbox"
+                                    id="rememberMe"
+                                    class="w-4 h-4 rounded border-gray-300 text-pink-400 focus:ring-pink-200"
+                                />
+                                <span class="text-gray-600">Remember Me</span>
+                            </label>
+                        </div>
+
+                        <!-- Sign In Button -->
+                        <button
+                            onclick="handleSignIn()"
+                            class="w-full bg-gradient-to-r from-pink-400 via-rose-400 to-purple-400 text-white py-3 rounded-xl font-semibold hover:shadow-lg hover:scale-105 transition-all duration-200"
+                        >
+                            Sign In
+                        </button>
+                    </div>
+
+                    <!-- Divider -->
+                    <div class="relative my-8">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full border-t-2 border-gray-200"></div>
+                        </div>
+                    </div>
+
+                    <!-- Decorative Elements -->
+                    <div class="flex justify-center gap-4 mb-8">
+                        <button 
+                            onclick="showMessage('heart')"
+                            class="w-16 h-16 rounded-xl bg-gradient-to-br from-pink-200 to-rose-200 flex items-center justify-center shadow-md transform hover:scale-110 transition-all duration-300 cursor-pointer"
+                        >
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                            </svg>
+                        </button>
+                        <button 
+                            onclick="showMessage('smiley')"
+                            class="w-16 h-16 rounded-xl bg-gradient-to-br from-purple-200 to-pink-200 flex items-center justify-center shadow-md transform hover:scale-110 transition-all duration-300 cursor-pointer"
+                        >
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                                <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                                <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                            </svg>
+                        </button>
+                        <button 
+                            onclick="showMessage('star')"
+                            class="w-16 h-16 rounded-xl bg-gradient-to-br from-rose-200 to-purple-200 flex items-center justify-center shadow-md transform hover:scale-110 transition-all duration-300 cursor-pointer"
+                        >
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="2">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <!-- Message Display -->
+                    <div id="iconMessage" class="text-center mb-6 h-8">
+                        <p class="text-pink-500 font-medium text-sm"></p>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Welcome Page (Hidden by default) -->
+    <div id="welcomePage" class="hidden min-h-screen bg-white flex items-center justify-center">
+        <div class="text-center fade-in">
+            <!-- Success Checkmark -->
+            <div class="mb-8 flex justify-center">
+                <svg width="120" height="120" viewBox="0 0 120 120">
+                    <circle 
+                        class="checkmark-circle"
+                        cx="60" 
+                        cy="60" 
+                        r="54" 
+                        fill="none" 
+                        stroke="#22c55e" 
+                        stroke-width="4"
+                    />
+                    <path 
+                        class="checkmark-check"
+                        d="M 40 60 L 52 72 L 80 44" 
+                        fill="none" 
+                        stroke="#22c55e" 
+                        stroke-width="4" 
+                        stroke-linecap="round"
+                    />
+                </svg>
+            </div>
+
+            <!-- Welcome Message -->
+            <h1 class="text-5xl font-bold mb-4 bg-gradient-to-r from-pink-400 via-rose-400 to-purple-400 bg-clip-text text-transparent">
+                Welcome to GLAMORA
+            </h1>
+            <p id="welcomeText" class="text-2xl text-gray-600 font-light mb-8">
+                Login Successful!
+            </p>
+            
+            <!-- Decorative stars -->
+            <div class="flex justify-center gap-4 mt-8">
+                <span class="text-4xl">✨</span>
+                <span class="text-4xl">💄</span>
+                <span class="text-4xl">✨</span>
+            </div>
+
+            <!-- Redirect message -->
+            <p class="text-sm text-gray-500 mt-8">
+                Redirecting you to home page...
+            </p>
+        </div>
+    </div>
+
+   <script>
+let currentUserType = 'user';
+let showPasswordState = false;
+
+const credentials = {
+    user: { username: 'user123', password: 'user123' },
+    admin: { username: 'admin', password: 'admin123' }
+};
+
+function showMessage(type) {
+    const messageElement = document.getElementById('iconMessage').querySelector('p');
+    let message = '';
+
+    if (type === 'heart') {
+        message = '💗 Spread Love & Beauty!';
+        messageElement.className = 'text-pink-500 font-medium text-sm animate-pulse';
+    } else if (type === 'smiley') {
+        message = '😊 Keep Smiling Beautiful!';
+        messageElement.className = 'text-purple-500 font-medium text-sm animate-pulse';
+    } else if (type === 'star') {
+        message = '⭐ You\'re a Star!';
+        messageElement.className = 'text-rose-500 font-medium text-sm animate-pulse';
+    }
+
+    messageElement.textContent = message;
+
+    setTimeout(() => { messageElement.textContent = ''; }, 3000);
+}
+
+function selectUserType(type) {
+    currentUserType = type;
+
+    const userBtn = document.getElementById('userBtn');
+    const adminBtn = document.getElementById('adminBtn');
+
+    if (type === 'user') {
+        userBtn.className = 'flex-1 py-3 px-4 rounded-xl font-medium transition-all duration-200 flex items-center justify-center gap-2 bg-gradient-to-r from-pink-400 to-rose-400 text-white shadow-lg';
+        adminBtn.className = 'flex-1 py-3 px-4 rounded-xl font-medium transition-all duration-200 flex items-center justify-center gap-2 bg-gray-100 text-gray-600 hover:bg-gray-200';
+    } else {
+        adminBtn.className = 'flex-1 py-3 px-4 rounded-xl font-medium transition-all duration-200 flex items-center justify-center gap-2 bg-gradient-to-r from-purple-400 to-pink-400 text-white shadow-lg';
+        userBtn.className = 'flex-1 py-3 px-4 rounded-xl font-medium transition-all duration-200 flex items-center justify-center gap-2 bg-gray-100 text-gray-600 hover:bg-gray-200';
+    }
+
+    document.getElementById('errorMsg').classList.add('hidden');
+}
+
+function togglePassword() {
+    showPasswordState = !showPasswordState;
+    const passwordInput = document.getElementById('password');
+    const eyeIcon = document.getElementById('eyeIcon');
+
+    if (showPasswordState) {
+        passwordInput.type = 'text';
+        eyeIcon.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>';
+    } else {
+        passwordInput.type = 'password';
+        eyeIcon.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
+    }
+}
+
+function handleSignIn() {
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+    const errorMsg = document.getElementById('errorMsg');
+
+    errorMsg.classList.add('hidden');
+
+    const validCredentials = credentials[currentUserType];
+
+    if (username === validCredentials.username && password === validCredentials.password) {
+
+        // SAVE TO MONGO
+        fetch("/api/login-data", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password, userType: currentUserType })
+        })
+        .then(res => res.json())
+        .then(data => {
+            console.log("Saved to DB:", data);
+
+            setTimeout(() => {
+                window.location.href = '/html/home.html';
+            }, 2000);
+        })
+        .catch(err => console.error("Error:", err));
+
+        // SWITCH PAGE
+        document.getElementById('loginPage').classList.add('hidden');
+        document.getElementById('welcomePage').classList.remove('hidden');
+
+    } else {
+        errorMsg.classList.remove('hidden');
+    }
+}
+
+document.getElementById('password').addEventListener('keypress', (event) => {
+    if (event.key === 'Enter') handleSignIn();
+});
+
+document.getElementById('username').addEventListener('keypress', (event) => {
+    if (event.key === 'Enter') handleSignIn();
+});
+</script>
+
+</body>
+</html>

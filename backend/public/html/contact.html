@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get In Touch - Gleamora</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f5e6f0 0%, #e6d5e8 100%);
+            min-height: 100vh;
+        }
+
+        .top-banner {
+            background: #fff9e6;
+            text-align: center;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #2c2c2c;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .navbar {
+            background: #f0e6f0;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #d1499b;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2c2c2c;
+            font-size: 18px;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #d1499b;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #d1499b;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cart-icon {
+            width: 40px;
+            height: 40px;
+            background: #2c2c2c;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .cart-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #d1499b;
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .contact-wrapper {
+            max-width: 1400px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .contact-title {
+            font-size: 48px;
+            font-weight: bold;
+            color: #2c2c2c;
+            margin-bottom: 50px;
+            font-family: 'Georgia', serif;
+            text-align: center;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            background: #fef9f5;
+            padding: 60px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            align-items: center;
+        }
+
+        .media-section {
+            position: relative;
+            height: 700px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            order: -1;
+        }
+
+        .media-section img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .media-section:hover img {
+            transform: scale(1.05);
+        }
+
+        .decorative-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .decorative-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(45deg, rgba(255,107,157,0.6), rgba(196,69,105,0.6));
+        }
+
+        .circle-1 {
+            width: 80px;
+            height: 80px;
+            top: 40px;
+            left: 40px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .circle-2 {
+            width: 60px;
+            height: 60px;
+            top: 150px;
+            right: 50px;
+            animation: float 4s ease-in-out infinite 0.5s;
+        }
+
+        .circle-3 {
+            width: 70px;
+            height: 70px;
+            bottom: 80px;
+            right: 60px;
+            animation: float 3.5s ease-in-out infinite 1s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .form-section {
+            padding-left: 30px;
+        }
+
+        .form-subtitle {
+            font-size: 24px;
+            font-weight: 600;
+            color: #2c2c2c;
+            margin-bottom: 35px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #2c2c2c;
+            margin-bottom: 8px;
+        }
+
+        label .required {
+            color: #d1499b;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #d1d1d1;
+            border-radius: 8px;
+            background: white;
+            font-size: 16px;
+            font-family: 'Arial', sans-serif;
+            color: #2c2c2c;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #d1499b;
+            box-shadow: 0 0 0 3px rgba(209, 73, 155, 0.1);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            margin-top: 30px;
+            padding: 15px 50px;
+            background: #d1499b;
+            border: 2px solid #d1499b;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background: #b13880;
+            border-color: #b13880;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(209, 73, 155, 0.3);
+        }
+
+        /* Thank You Screen Styles */
+        .thank-you-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ffe6f0 0%, #ffd4e5 25%, #ffb3d9 50%, #ff99cc 75%, #ff80bf 100%);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.8s ease;
+            overflow: hidden;
+        }
+
+        .thank-you-screen.show {
+            display: flex;
+        }
+
+        .thank-you-screen::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.3), transparent);
+            border-radius: 50%;
+            top: -100px;
+            left: -100px;
+            animation: floatBubble 6s ease-in-out infinite;
+        }
+
+        .thank-you-screen::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255,255,255,0.2), transparent);
+            border-radius: 50%;
+            bottom: -50px;
+            right: -50px;
+            animation: floatBubble 8s ease-in-out infinite reverse;
+        }
+
+        .thank-you-content {
+            text-align: center;
+            color: #fff;
+            animation: slideUp 1s ease;
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 60px 80px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(209, 73, 155, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .thank-you-emoji {
+            font-size: 120px;
+            margin-bottom: 30px;
+            animation: sparkle 2s ease-in-out infinite;
+            filter: drop-shadow(0 10px 20px rgba(255, 182, 193, 0.5));
+        }
+
+        .thank-you-title {
+            font-size: 56px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            font-family: 'Georgia', serif;
+            text-shadow: 0 4px 10px rgba(209, 73, 155, 0.3);
+            background: linear-gradient(45deg, #fff, #ffe6f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .thank-you-message {
+            font-size: 26px;
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 0 auto;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            font-weight: 500;
+        }
+
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            opacity: 0;
+            animation: floatUp 4s ease-in infinite;
+        }
+
+        .heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .heart:nth-child(2) { left: 25%; animation-delay: 0.8s; font-size: 25px; }
+        .heart:nth-child(3) { left: 40%; animation-delay: 1.6s; font-size: 35px; }
+        .heart:nth-child(4) { left: 55%; animation-delay: 2.4s; font-size: 28px; }
+        .heart:nth-child(5) { left: 70%; animation-delay: 3.2s; }
+        .heart:nth-child(6) { left: 85%; animation-delay: 1.2s; font-size: 32px; }
+        .heart:nth-child(7) { left: 15%; animation-delay: 2s; font-size: 26px; }
+        .heart:nth-child(8) { left: 60%; animation-delay: 0.4s; }
+
+        @keyframes fadeIn {
+            from { 
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to { 
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes sparkle {
+            0%, 100% { 
+                transform: scale(1) rotate(0deg);
+                filter: drop-shadow(0 10px 20px rgba(255, 182, 193, 0.5));
+            }
+            25% { 
+                transform: scale(1.1) rotate(-5deg);
+                filter: drop-shadow(0 15px 25px rgba(255, 182, 193, 0.7));
+            }
+            75% { 
+                transform: scale(1.1) rotate(5deg);
+                filter: drop-shadow(0 15px 25px rgba(255, 182, 193, 0.7));
+            }
+        }
+
+        @keyframes floatBubble {
+            0%, 100% { 
+                transform: translate(0, 0) scale(1);
+                opacity: 0.3;
+            }
+            50% { 
+                transform: translate(50px, 50px) scale(1.1);
+                opacity: 0.5;
+            }
+        }
+
+        @keyframes floatUp {
+            0% {
+                bottom: -50px;
+                opacity: 0;
+                transform: translateX(0) rotate(0deg);
+            }
+            25% {
+                opacity: 0.8;
+                transform: translateX(20px) rotate(10deg);
+            }
+            50% {
+                opacity: 1;
+                transform: translateX(-20px) rotate(-10deg);
+            }
+            75% {
+                opacity: 0.8;
+                transform: translateX(15px) rotate(5deg);
+            }
+            100% {
+                bottom: 110%;
+                opacity: 0;
+                transform: translateX(0) rotate(0deg);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .form-section {
+                padding-left: 0;
+            }
+
+            .media-section {
+                height: 400px;
+            }
+
+            .thank-you-title {
+                font-size: 36px;
+            }
+
+            .thank-you-message {
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                background: #f0e6f0;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                padding: 20px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .media-section {
+                height: 300px;
+            }
+
+            .thank-you-emoji {
+                font-size: 70px;
+            }
+
+            .thank-you-title {
+                font-size: 28px;
+            }
+
+            .thank-you-message {
+                font-size: 18px;
+                padding: 0 20px;
+            }
+
+            .thank-you-content {
+                padding: 40px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Thank You Screen -->
+    <div class="thank-you-screen" id="thankYouScreen">
+        <div class="floating-hearts">
+            <div class="heart">💕</div>
+            <div class="heart">✨</div>
+            <div class="heart">💖</div>
+            <div class="heart">🌸</div>
+            <div class="heart">💗</div>
+            <div class="heart">✨</div>
+            <div class="heart">🌺</div>
+            <div class="heart">💝</div>
+        </div>
+        <div class="thank-you-content">
+            <div class="thank-you-emoji">💄✨💖</div>
+            <h1 class="thank-you-title">Thank You Gorgeous! 🌟</h1>
+            <p class="thank-you-message">
+                Thank you for banking with us! 💕<br>
+                We will contact you soon. 📞✨<br>
+                <span style="font-size: 22px; opacity: 0.9;">Stay Beautiful! 💋</span>
+            </p>
+        </div>
+    </div>
+
+    <div class="top-banner">
+        Buy 3+ sets & get 15% off your entire order!
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">Gleamora</div>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="makeup.html">Makeup</a></li>
+            <li><a href="skin.html">Skin</a></li>
+            <li><a href="haircare.html">Hair</a></li>
+            <li><a href="fragrance.html">Fragrance</a></li>
+        </ul>
+
+        <div class="cart-icon">
+            🛒
+            <span class="cart-count">0</span>
+        </div>
+    </nav>
+
+    <div class="contact-wrapper">
+        <h1 class="contact-title">Get In Touch</h1>
+
+        <div class="contact-container">
+
+            <div class="media-section">
+                <img src="c1 (1).jpg" alt="Contact Image">
+
+                <div class="decorative-elements">
+                    <div class="decorative-circle circle-1"></div>
+                    <div class="decorative-circle circle-2"></div>
+                    <div class="decorative-circle circle-3"></div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <form id="contactForm" onsubmit="handleSubmit(event)">
+                    <h2 class="form-subtitle">Reach Out to Us</h2>
+
+                    <div class="form-group">
+                        <label>Your Name <span class="required">*</span></label>
+                        <input type="text" name="yourName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Your Email <span class="required">*</span></label>
+                        <input type="email" name="yourEmail" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Number <span class="required">*</span></label>
+                        <input type="tel" id="phoneNumber" name="phoneNumber" pattern="[0-9]{10}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Select Product Category <span class="required">*</span></label>
+                        <select id="productCategory" onchange="updateSubCategory()" required>
+                            <option value="">Choose Category</option>
+                            <option value="makeup">Makeup</option>
+                            <option value="skin">Skin</option>
+                            <option value="hair">Hair</option>
+                            <option value="fragrance">Fragrance</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Select Product <span class="required">*</span></label>
+                        <select id="productSubCategory" disabled required>
+                            <option value="">First select category</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Message <span class="required">*</span></label>
+                        <textarea name="message" required></textarea>
+                    </div>
+
+                    <button class="submit-btn" type="submit">Contact Us</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+<script>
+    const productOptions = {
+        makeup: [
+            { value: 'face', label: 'Face' },
+            { value: 'eyes', label: 'Eyes' },
+            { value: 'lips', label: 'Lips' },
+            { value: 'nails', label: 'Nails' }
+        ],
+        skin: [
+            { value: 'serum', label: 'Serum' },
+            { value: 'moisturiser', label: 'Moisturiser' },
+            { value: 'sunscreen', label: 'Sunscreen' },
+            { value: 'cleanser', label: 'Cleanser' },
+            { value: 'masks', label: 'Masks' }
+        ],
+        hair: [
+            { value: 'shampoo', label: 'Shampoo' },
+            { value: 'hair-serum', label: 'Hair Serum' },
+            { value: 'hair-styling', label: 'Styling' },
+            { value: 'hair-color', label: 'Hair Color' },
+            { value: 'hair-oil', label: 'Hair Oil' }
+        ],
+        fragrance: [
+            { value: 'floral', label: 'Floral' },
+            { value: 'fruity', label: 'Fruity' },
+            { value: 'spicy', label: 'Spicy' },
+            { value: 'woody', label: 'Woody' },
+            { value: 'fresh', label: 'Fresh' },
+            { value: 'aqua', label: 'Aqua' },
+            { value: 'citrus', label: 'Citrus' }
+        ]
+    };
+
+    function updateSubCategory() {
+        const cat = document.getElementById("productCategory").value;
+        const sub = document.getElementById("productSubCategory");
+        sub.innerHTML = "";
+        
+        if (!cat) {
+            sub.disabled = true;
+            sub.innerHTML = "<option>First select category</option>";
+            return;
+        }
+
+        sub.disabled = false;
+
+        productOptions[cat].forEach(item => {
+            const opt = document.createElement("option");
+            opt.value = item.value;
+            opt.textContent = item.label;
+            sub.appendChild(opt);
+        });
+    }
+
+    function handleSubmit(e) {
+        e.preventDefault();
+        
+        // Show thank you screen
+        const thankYouScreen = document.getElementById("thankYouScreen");
+        thankYouScreen.classList.add("show");
+
+        // Hide thank you screen after 5 seconds
+        setTimeout(() => {
+            thankYouScreen.classList.remove("show");
+            document.getElementById("contactForm").reset();
+            document.getElementById("productSubCategory").disabled = true;
+        }, 5000);
+    }
+
+    const phoneInput = document.getElementById("phoneNumber");
+    phoneInput.addEventListener("input", function () {
+        this.value = this.value.replace(/[^0-9]/g, "").slice(0, 10);
+    });
+</script>
+
+</body>
+</html>
